@@ -3,6 +3,8 @@
 ## Présentation du projet
 Ce projet s'inscrit dans la thématique IoT - Systèmes Embarqués Biomédicaux. Il vise à concevoir un prototype d'inhalateur connecté destiné aux patients asthmatiques afin de vérifier la bonne exécution de la prise de traitement, de suivre l'impact physiologique immédiat (pouls et saturation en oxygène) et de centraliser les données en temps réel.
 
+_Documentation rédigée par ARRAS AMIR-MEHDI BESSIBES- BADR EDDINE JAID._
+
 ## Fonctionnalités principales
 Détection de la prise : mesure de l'appui mécanique sur la cartouche pour confirmer le déclenchement et suivre les doses.
 Validation de l'inhalation par IA : analyse audio en temps réel via un modèle entraîné sur Edge Impulse pour vérifier que le patient inspire correctement au moment de la prise (et détecter un déclenchement à vide ou une toux).
