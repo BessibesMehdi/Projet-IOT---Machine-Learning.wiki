@@ -36,4 +36,4 @@ Le système est réparti sur deux microcontrôleurs ESP32 (WROOM-32) communiquan
 * **Réseau & IoT :** Wi-Fi, protocole MQTT (broker Mosquitto sur Raspberry Pi)
 * **Visualisation & Orchestration :** Node-RED
 
-<img width="1752" height="2336" alt="Gemini_Generated_Image_4ffbcfd00440d790" src="https://github.com/user-attachments/assets/8f96024c-37a0-44fd-a582-b05da004b447" />
+<img width="1752" height="2336" alt="Gemini_Generated_Image_4ffbcfd00440d790" src="https://github.com/user-attachments/assets/0cc4e1df-0a1f-48df-929f-bb844f53d28f" />
