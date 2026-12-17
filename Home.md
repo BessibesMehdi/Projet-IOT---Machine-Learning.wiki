@@ -37,3 +37,13 @@ Le système est réparti sur deux microcontrôleurs ESP32 (WROOM-32) communiquan
 * **Visualisation & Orchestration :** Node-RED
 
 <img width="1752" height="2336" alt="Gemini_Generated_Image_4ffbcfd00440d790" src="https://github.com/user-attachments/assets/0cc4e1df-0a1f-48df-929f-bb844f53d28f" />
+
+<img width="1904" height="897" alt="Screenshot 2026-12-17 084414" src="https://github.com/user-attachments/assets/534574e5-0e55-4e98-b011-a89d8f261c44" />
+<img width="1524" height="871" alt="Screenshot 2026-12-17 173752" src="https://github.com/user-attachments/assets/f7d15445-354a-455e-963b-bed70ea2f545" />
+<img width="1555" height="889" alt="Screenshot 2026-12-17 173739" src="https://github.com/user-attachments/assets/38c06588-8fb2-4fbe-83a8-a5f4698ae6de" />
+<img width="1540" height="883" alt="Screenshot 2026-12-17 173703" src="https://github.com/user-attachments/assets/91fa8665-3113-42d0-a5c3-67249807fb6a" />
+<img width="745" height="467" alt="Screenshot 2026-12-17 123726" src="https://github.com/user-attachments/assets/cba80e90-72d4-408d-9326-75b6a00c74e9" />
+<img width="1484" height="620" alt="Screenshot 2026-12-17 122213" src="https://github.com/user-attachments/assets/9a1761b6-9fc9-4b58-8615-e3caaed351a8" />
+<img width="713" height="477" alt="Screenshot 2026-12-17 122202" src="https://github.com/user-attachments/assets/98032a3d-8043-4d1d-94bc-8d389d567441" />
+<img width="1515" height="796" alt="Screenshot 2026-12-17 120524" src="https://github.com/user-attachments/assets/b3c35dad-bfc8-4bee-b95d-363caa96dc5a" />
+
