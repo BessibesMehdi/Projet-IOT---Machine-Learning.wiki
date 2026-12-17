@@ -8,6 +8,7 @@ _Documentation rédigée par ARRAS AMIR-MEHDI BESSIBES- BADR EDDINE JAID._
 ## Fonctionnalités principales
 Détection de la prise : mesure de l'appui mécanique sur la cartouche pour confirmer le déclenchement et suivre les doses.
 Validation de l'inhalation par IA : analyse audio en temps réel via un modèle entraîné sur Edge Impulse pour vérifier que le patient inspire correctement au moment de la prise (et détecter un déclenchement à vide ou une toux).
+
 Suivi physiologique : mesure de la fréquence cardiaque (BPM) et de la saturation en oxygène (SpO₂) afin de repérer une crise ou un effet secondaire du traitement (tachycardie).
 Retour utilisateur immédiat : alertes sonores locales via un buzzer en cas de mauvaise prise ou d'anomalie.
 Supervision à distance : transmission des données en Wi-Fi / MQTT vers un tableau de bord Node-RED (et possibilité de renvoyer des commandes d'alerte vers l'inhalateur).
