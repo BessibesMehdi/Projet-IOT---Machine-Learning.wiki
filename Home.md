@@ -16,12 +16,19 @@ Supervision à distance : transmission des données en Wi-Fi / MQTT vers un tabl
 ## Architecture matérielle
 Le système est réparti sur deux microcontrôleurs ESP32 (WROOM-32) communiquant en MQTT avec un serveur Raspberry Pi hébergeant Node-RED :
 
-* **ESP32 n°1 – Capteurs physiologiques, pression & alertes**
-  * **Capteur de force (DFRobot Gravity Thin Film Pressure Sensor V1)** : détection de l'appui sur l'inhalateur.
-  * **Capteur cardiaque & oxymètre (DFRobot Heart Rate & Oximeter V1.0.0 – I2C)** : mesure du BPM, de la SpO₂ et de la température.
-  * **Buzzer (eKeyes)** : retour sonore local et alertes pilotées depuis Node-RED.
-* **ESP32 n°2 – Acquisition audio & IA embarquée**
-  * **Microphone AGC (MAX9814)** : capture du souffle / de la respiration pour l'inférence du modèle IA.
+### ESP32 n°1 – Capteurs physiologiques, pression & alertes
+
+| Composant | Modèle | Branchement / Interface | Rôle |
+| :--- | :--- | :--- | :--- |
+| **Capteur de force** | DFRobot Gravity Thin Film Pressure Sensor V1 | `IO36` (Analogique) | Détection de l'appui sur l'inhalateur |
+| **Capteur cardiaque & oxymètre** | DFRobot Heart Rate & Oximeter V1.0.0 | `IO25` (SDA) / `IO26` (SCL) – I2C | Mesure du BPM, de la SpO₂ et de la température |
+| **Buzzer** | eKeyes | `IO18` | Retour sonore local et alertes pilotées depuis Node-RED |
+
+### ESP32 n°2 – Acquisition audio & IA embarquée
+
+| Composant | Modèle | Branchement / Interface | Rôle |
+| :--- | :--- | :--- | :--- |
+| **Microphone AGC** | MAX9814 | `IO34` (Analogique – ADC1) | Capture du souffle / de la respiration pour l'inférence du modèle IA |
 
 ## Technologies utilisées
 * **Embarqué :** ESP32 (C++ / Arduino IDE)
