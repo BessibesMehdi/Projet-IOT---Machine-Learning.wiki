@@ -1,10 +1,27 @@
-# Mini-projet Systèmes Embarqués Biomédicaux 2025
+# Inhalateur Connecté – Suivi de l'Asthme (IoT & TinyML)
 
-Système de monitoring biomédical qui cherche à reproduire le fonctionnement d'un inhalateur basé sur deux cartes ESP32 et un Raspberry Pi 4.
-Les ESP32 mesurent le pouls, la SpO2 , la température et déterminent à l'aide d'un entrainement (machine learning) sur un micro si un individu utilise correctement l'inhalateur en détectant si il tousse, inspire, expire, fait pschttt ou le bruit ambiant.
+## Présentation du projet
+Ce projet s'inscrit dans la thématique IoT - Systèmes Embarqués Biomédicaux. Il vise à concevoir un prototype d'inhalateur connecté destiné aux patients asthmatiques afin de vérifier la bonne exécution de la prise de traitement, de suivre l'impact physiologique immédiat (pouls et saturation en oxygène) et de centraliser les données en temps réel.
 
-Puis publient les données sur un broker MQTT. Node-RED les traite et les affiche en temps réel sur un dashboard.
+## Fonctionnalités principales
+Détection de la prise : mesure de l'appui mécanique sur la cartouche pour confirmer le déclenchement et suivre les doses.
+Validation de l'inhalation par IA : analyse audio en temps réel via un modèle entraîné sur Edge Impulse pour vérifier que le patient inspire correctement au moment de la prise (et détecter un déclenchement à vide ou une toux).
+Suivi physiologique : mesure de la fréquence cardiaque (BPM) et de la saturation en oxygène (SpO₂) afin de repérer une crise ou un effet secondaire du traitement (tachycardie).
+Retour utilisateur immédiat : alertes sonores locales via un buzzer en cas de mauvaise prise ou d'anomalie.
+Supervision à distance : transmission des données en Wi-Fi / MQTT vers un tableau de bord Node-RED (et possibilité de renvoyer des commandes d'alerte vers l'inhalateur).
 
-_Documentation rédigée par ARRAS AMIR-MEHDI BESSIBES- BADR EDDINE JAID._
+## Architecture matérielle
+Le système est réparti sur deux microcontrôleurs ESP32 (WROOM-32) communiquant en MQTT avec un serveur Raspberry Pi hébergeant Node-RED :
 
-## Sommaire
+* **ESP32 n°1 – Capteurs physiologiques, pression & alertes**
+  * **Capteur de force (DFRobot Gravity Thin Film Pressure Sensor V1)** : détection de l'appui sur l'inhalateur.
+  * **Capteur cardiaque & oxymètre (DFRobot Heart Rate & Oximeter V1.0.0 – I2C)** : mesure du BPM, de la SpO₂ et de la température.
+  * **Buzzer (eKeyes)** : retour sonore local et alertes pilotées depuis Node-RED.
+* **ESP32 n°2 – Acquisition audio & IA embarquée**
+  * **Microphone AGC (MAX9814)** : capture du souffle / de la respiration pour l'inférence du modèle IA.
+
+## Technologies utilisées
+* **Embarqué :** ESP32 (C++ / Arduino IDE)
+* **Intelligence Artificielle (TinyML) :** Edge Impulse (classification audio)
+* **Réseau & IoT :** Wi-Fi, protocole MQTT (broker Mosquitto sur Raspberry Pi)
+* **Visualisation & Orchestration :** Node-RED
