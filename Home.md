@@ -1,5 +1,8 @@
 # Inhalateur connecté : suivi de l'asthme (IoT et TinyML)
 
+<center img width="300" height="300" alt="image" src="https://github.com/user-attachments/assets/71455fbc-c7f5-4187-99ae-4c861791239b" /> 
+
+
 _Documentation rédigée par ARRAS AMIR, MEHDI BESSIBES et BADR EDDINE JAID._
 
 ## Sommaire
@@ -212,7 +215,7 @@ Le tableau de bord a été conçu pour se lire en deux temps : d'abord une vue c
 
 Pour entraîner le modèle audio, nous nous appuyons sur des sons d'inspiration, d'expiration et de pschitt issus du jeu de données RDA / pMDI Inhaler Use Audio Dataset (S. Nousias et al., IEEE Access, 2018, licence CC BY-NC-ND 4.0, https://www.kaggle.com/datasets/stanou/pmdi-inhaler-use-audio-dataset)], complétés par des extraits de toux et de bruits du quotidien provenant de ESC-50 (K. J. Piczak, 2015, licence CC BY-NC 3.0, https://github.com/karolpiczak/ESC-50).
 
-Pour le modèle de risque basé sur le pouls et la SpO₂, les données proviennent de Kaggle. La répartition retenue entre les données d'entraînement et les données de test est de  80 % / 20 %.
+Pour le modèle de risque basé sur le pouls et la SpO₂, les données proviennent de Kaggle (https://www.kaggle.com/datasets/nasirayub2/human-vital-sign-dataset) . La répartition retenue entre les données d'entraînement et les données de test est de  80 % / 20 %.
 
 ### A. Modèle audio : ESP32 n°2 (projet_iot_micro_inferencing.h)
 
@@ -261,7 +264,7 @@ Ce second modèle prend deux mesures en entrée : le pouls et la SpO₂. L'objec
 
 Dans les deux premiers essais, modifier le nombre de couches ne suffisait pas : la précision plafonnait autour de 68 % parce que les deux classes se mélangeaient fortement dans les données brutes, comme le montre le Data Explorer où les points rouges et verts se superposent largement. C'est le nettoyage du jeu de données, associé à l'architecture 32 → 16 → 8, qui a fait passer la précision à 91,2 % (+22,3 points), avec une précision pondérée de 0,92, un rappel pondéré de 0,91 et un score F1 de 0,91 pour notre jeu de test. 
 
-Concrètement, ce nettoyage a consisté à supprimer les doublons, les valeurs aberrantes (BPM ou SpO₂ nuls) et les lignes contradictoires où des mesures identiques portaient deux étiquettes différentes.
+Concrètement, cette amélioration fut la cause d'un changement d'architecture dans notre logique ce qui nous a permis de prendre +23% d'accuracy mais nous avons tout de même un problème de détection pour la toux.
 
 Malgré cette progression, 14,3 % des cas à risque restent classés comme normaux en validation. En testant directement le modèle exporté sur quelques valeurs choisies, on constate par ailleurs une limite très concrète : le modèle s'appuie surtout sur le pouls et tient trop peu compte de la SpO₂.
 
