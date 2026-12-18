@@ -1,6 +1,6 @@
 # Inhalateur connecté : suivi de l'asthme (IoT et TinyML)
 
-<center <img width="300" height="300" alt="image" class="center" src="https://github.com/user-attachments/assets/71455fbc-c7f5-4187-99ae-4c861791239b" /> 
+ <img width="300" height="300" alt="image"  src="https://github.com/user-attachments/assets/71455fbc-c7f5-4187-99ae-4c861791239b" /> 
 
 
 _Documentation rédigée par ARRAS AMIR, MEHDI BESSIBES et BADR EDDINE JAID._
