@@ -5,6 +5,8 @@
 
 _Documentation rédigée par ARRAS AMIR, MEHDI BESSIBES et BADR EDDINE JAID._
 
+lien nodered: http://172.18.32.40:1880/dashboard/patient
+
 ## Sommaire
 1. [Introduction et objectif du projet](#1-introduction-et-objectif-du-projet)
 2. [Architecture réseau et communication MQTT](#2-architecture-réseau-et-communication-mqtt)
